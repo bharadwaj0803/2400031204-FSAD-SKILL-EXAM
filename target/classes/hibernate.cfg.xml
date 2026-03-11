@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- ========== DATABASE CONNECTION SETTINGS ========== -->
+        <!-- JDBC Driver -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+
+        <!-- Database URL - change localhost/port if needed -->
+       <property name="hibernate.connection.url">
+jdbc:mysql://localhost:3306/fsadexam?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+</property>
+
+        <!-- MySQL credentials - update before running -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">root</property>
+
+        <!-- ========== HIBERNATE SETTINGS ========== -->
+        <!-- MySQL dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Show generated SQL in console -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Format the printed SQL -->
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Auto create/update table schema -->
+        <!-- Values: validate | update | create | create-drop -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Connection pool size -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- ========== MAPPED ENTITY CLASSES ========== -->
+        <mapping class="com.klef.fsad.exam.Project"/>
+
+    </session-factory>
+</hibernate-configuration>
